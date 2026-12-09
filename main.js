@@ -81,6 +81,26 @@ if(tg){
  });
 }
 
+
+/* ---------- media coverage: filter + lightbox ---------- */
+const mf=$('#mfilter');
+if(mf){$$('#mfilter button').forEach(b=>b.onclick=()=>{$$('#mfilter button').forEach(x=>x.setAttribute('aria-selected',x===b));const c=b.dataset.mf;
+ const tiles=$$('.clip');tiles.forEach(t=>t.classList.toggle('hide',!(c==='All'||t.dataset.cat===c)));
+ const vis=tiles.filter(t=>!t.classList.contains('hide'));if(window.gsap&&!RM)gsap.fromTo(vis,{opacity:0,y:30},{opacity:1,y:0,duration:.7,stagger:.06,ease:'expo.out',overwrite:true});if(window.ScrollTrigger)ScrollTrigger.refresh()})}
+const clips=$$('.clip .mph');
+if(clips.length){
+ document.body.insertAdjacentHTML('beforeend','<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Media clipping"><button class="lb-x" aria-label="Close">&times;</button><button class="lb-nav lb-prev" aria-label="Previous"><svg style="transform:scaleX(-1)"><use href="#arrow"/></svg></button><figure><div class="lb-img"><img alt=""></div><figcaption></figcaption></figure><button class="lb-nav lb-next" aria-label="Next"><svg><use href="#arrow"/></svg></button></div>');
+ const lb=$('#lb'),img=lb.querySelector('img'),cap=lb.querySelector('figcaption');let cur=0,last=null;
+ const list=()=>clips.filter(c=>!c.closest('.clip').classList.contains('hide'));
+ const show=i=>{const L=list();cur=(i+L.length)%L.length;const c=L[cur];img.src=c.dataset.full;img.alt=c.dataset.cap;cap.textContent=c.dataset.cap+'  ('+(cur+1)+' / '+L.length+')'};
+ const open=c=>{last=c;show(list().indexOf(c));lb.classList.add('on');document.body.style.overflow='hidden';if(lenisI)lenisI.stop();lb.querySelector('.lb-x').focus()};
+ const close=()=>{lb.classList.remove('on');document.body.style.overflow='';if(lenisI)lenisI.start();if(last)last.focus()};
+ clips.forEach(c=>c.addEventListener('click',()=>open(c)));
+ lb.querySelector('.lb-x').onclick=close;lb.querySelector('.lb-prev').onclick=()=>show(cur-1);lb.querySelector('.lb-next').onclick=()=>show(cur+1);
+ lb.addEventListener('click',e=>{if(e.target===lb)close()});
+ addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+}
+
 /* ---------- interactions ---------- */
 $$('.tab').forEach((b,i,all)=>{b.onclick=()=>{all.forEach((x,j)=>x.setAttribute('aria-selected',j==i));$$('.panel').forEach((p,j)=>p.hidden=j!=i)};
  b.onkeydown=e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){const n=(i+(e.key=='ArrowRight'?1:-1)+all.length)%all.length;all[n].click();all[n].focus()}}});
