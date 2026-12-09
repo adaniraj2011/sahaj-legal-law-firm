@@ -33,8 +33,8 @@ const testi=[
 
 /* ---------- render ---------- */
 const fill=(id,h)=>{const e=document.getElementById(id);if(e)e.innerHTML=h;return e};
-fill('svcGrid',services.map(([sl,t,ic,d,l])=>`<article class="svc rv" id="${sl}"><div class="ic"><svg><use href="#${ic}"/></svg></div><h3>${t}</h3><p>${d}</p>${l?`<details><summary>What we handle<i></i></summary><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:''}<a class="more" href="contact.html">Discuss your matter ${A}</a></article>`).join(''));
-fill('svcTeaser',services.map(([sl,t,ic,d])=>`<a class="svc rv" href="services.html#${sl}"><div class="ic"><svg><use href="#${ic}"/></svg></div><h3>${t}</h3><p>${d}</p><span class="more">Read More ${A}</span></a>`).join(''));
+fill('svcGrid',services.map(([sl,t,ic,d,l])=>`<article class="svc rv" id="${sl}"><div class="ic"><svg><use href="#${ic}"/></svg></div><h3>${t}</h3><p>${d}</p>${l?`<details><summary>What we handle<i></i></summary><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:''}<div class="svc-acts"><a class="more" href="${sl}.html">Full details ${A}</a><a class="more alt" href="contact.html">Discuss your matter</a></div></article>`).join(''));
+fill('svcTeaser',services.map(([sl,t,ic,d])=>`<a class="svc rv" href="${sl}.html"><div class="ic"><svg><use href="#${ic}"/></svg></div><h3>${t}</h3><p>${d}</p><span class="more">Read More ${A}</span></a>`).join(''));
 fill('tablist',nri.map(([t],i)=>`<button class="tab" role="tab" id="tab${i}" aria-controls="pan${i}" aria-selected="${i==0}">${t}</button>`).join(''));
 fill('panels',nri.map(([,l],i)=>`<div class="panel" role="tabpanel" id="pan${i}" aria-labelledby="tab${i}" ${i?'hidden':''}>${l.map((x,j)=>`<div class="item" style="animation-delay:${j*.07}s"><svg><use href="#check"/></svg>${x}</div>`).join('')}</div>`).join(''));
 fill('why',why.map(x=>`<div class="why-row rv"><i><svg><use href="#check"/></svg></i>${x}</div>`).join(''));
@@ -49,6 +49,38 @@ if(map){const P=(lo,la)=>[(lo+180)/360*1000,(90-la)/180*500],su=P(72.8,21.2);
  let dots='';for(let x=10;x<1000;x+=18)for(let y=10;y<500;y+=18)dots+=`<circle cx="${x}" cy="${y}" r="1.3"/>`;
  map.innerHTML=`<g fill="rgba(236,187,114,.16)">${dots}</g>`+D.map(([n,lo,la,dx,dy,an])=>{const[x,y]=P(lo,la);const my=Math.min(y,su[1])-Math.abs(x-su[0])*.28-30;return`<path class="arc" d="M${su[0]},${su[1]} Q${(x+su[0])/2},${my} ${x},${y}" fill="none" stroke="#ecbb72" stroke-width="1.8" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="6" fill="#ecbb72"/><text x="${x+dx}" y="${y+dy}" fill="#fff" font-size="24" font-weight="600" font-family="Manrope" text-anchor="${an}">${n}</text>`}).join('')+`<circle cx="${su[0]}" cy="${su[1]}" r="8" fill="#ecbb72"/><circle class="pulse" cx="${su[0]}" cy="${su[1]}" r="8" fill="none" stroke="#ecbb72" stroke-width="1.5"/><text x="${su[0]+14}" y="${su[1]+34}" fill="#ecbb72" font-size="26" font-weight="700" font-family="Manrope">Surat</text>`}
 
+
+/* ---------- TEAM: edit this list to update the Team page ----------
+   [name, designation, group, photo file name ('' = placeholder silhouette)]
+   Upload the photo next to the other images and put its file name here, e.g. 'team-rahul.jpg' */
+const TEAM=[
+ ['Adv. Name Surname','Senior Associate Advocate','Advocates',''],
+ ['Adv. Name Surname','Associate Advocate – Land & Revenue','Advocates',''],
+ ['Adv. Name Surname','Associate Advocate – Civil Litigation','Advocates',''],
+ ['Name Surname','NRI Desk Coordinator','NRI Desk',''],
+ ['Adv. Name Surname','Legal Associate – NRI Matters','NRI Desk',''],
+ ['Name Surname','Office Manager','Support Team',''],
+ ['Name Surname','Legal Assistant','Support Team','']
+];
+const BASE=(($('.nav .logo img')||{}).getAttribute?$('.nav .logo img').getAttribute('src'):'').replace('logo-dark.png','');
+const ava='<svg class="ava" viewBox="0 0 200 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><circle cx="100" cy="70" r="40" fill="currentColor" opacity=".38"/><path d="M18 200c0-50 37-82 82-82s82 32 82 82z" fill="currentColor" opacity=".38"/></svg>';
+const tg=$('#tgrid');
+if(tg){
+ tg.innerHTML=TEAM.map(([n,r,g,p])=>`<article class="member rv" data-g="${g}"><div class="ph"><span class="mtag">${g}</span>${p?`<img src="${BASE+p}" alt="${n}" loading="lazy">`:ava}<div class="soc"><a href="https://www.linkedin.com/company/sahaj-legal-law-firm/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a><a href="mailto:advice@sahajlegallaefirm.com" aria-label="Email"><svg><use href="#i-mail"/></svg></a></div></div><div class="info"><h3>${n}</h3><p class="mrole">${r}</p></div></article>`).join('')
+  +`<article class="member join rv" data-g="*"><div><div class="ji"><svg><use href="#i-civil"/></svg></div><h3 style="margin-top:22px">Join our team</h3><p>Young, multilingual and passionate about law? We would like to hear from you.</p></div><a class="more" href="contact.html">Get in touch ${A}</a></article>`;
+ const groups=['All',...new Set(TEAM.map(t=>t[2]))];
+ const tf=$('#tfilter');
+ tf.innerHTML=groups.map((g,i)=>`<button role="tab" aria-selected="${i==0}" data-f="${g}">${g}</button>`).join('');
+ $$('#tfilter button').forEach(b=>b.onclick=()=>{
+  $$('#tfilter button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  const f=b.dataset.f;const cards=$$('.member');
+  cards.forEach(c=>c.classList.toggle('hide',!(f==='All'||c.dataset.g===f||c.dataset.g==='*')));
+  const vis=cards.filter(c=>!c.classList.contains('hide'));
+  if(window.gsap&&!RM)gsap.fromTo(vis,{opacity:0,y:30,scale:.97},{opacity:1,y:0,scale:1,duration:.7,stagger:.06,ease:'expo.out',overwrite:true});
+  if(window.ScrollTrigger)ScrollTrigger.refresh();
+ });
+}
+
 /* ---------- interactions ---------- */
 $$('.tab').forEach((b,i,all)=>{b.onclick=()=>{all.forEach((x,j)=>x.setAttribute('aria-selected',j==i));$$('.panel').forEach((p,j)=>p.hidden=j!=i)};
  b.onkeydown=e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){const n=(i+(e.key=='ArrowRight'?1:-1)+all.length)%all.length;all[n].click();all[n].focus()}}});
@@ -57,24 +89,33 @@ const sl=$('#slider');if(sl){const step=d=>{const c=sl.querySelector('.tcard');s
  $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);sl.onkeydown=e=>{if(e.key=='ArrowRight')step(1);if(e.key=='ArrowLeft')step(-1)}}
 const burger=$('#burger');const toggle=o=>{document.body.classList.toggle('menu-open',o);burger.setAttribute('aria-expanded',o);$('#mobile').setAttribute('aria-hidden',!o)};
 burger.onclick=()=>toggle(!document.body.classList.contains('menu-open'));
+$$('.m-tg').forEach(b=>b.onclick=()=>{const g=b.closest('.m-grp');const o=!g.classList.contains('open');
+ $$('.m-grp').forEach(x=>{x.classList.remove('open');x.querySelector('.m-tg').setAttribute('aria-expanded','false')});
+ if(o){g.classList.add('open');b.setAttribute('aria-expanded','true')}});
+$$('#mobile a').forEach(a=>a.addEventListener('click',()=>toggle(false)));
 const tIST=$('#tIST');if(tIST){const tick=()=>{const o={hour:'2-digit',minute:'2-digit'};tIST.textContent=new Date().toLocaleTimeString('en-IN',{...o,timeZone:'Asia/Kolkata'});$('#tYou').textContent=new Date().toLocaleTimeString([],o)};tick();setInterval(tick,30000)}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ftz=$('#ftz');if(ftz){try{ftz.value=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}}
 const form=$('#form');if(form)form.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(form);const name=String(f.get('name')||'').trim();
  if(!name){$('#fn').focus();$('#fn').style.borderColor='#c0392b';return}
- const txt=`Hello Sahaj Legal Law Firm,\n\nName: ${name}\nCountry: ${f.get('country')}\nPhone: ${f.get('phone')}\nEmail: ${f.get('email')}\nMatter: ${f.get('matter')}\n\n${f.get('msg')}`;
+ const txt=`Hello Sahaj Legal Law Firm,\n\nName: ${name}\nCountry: ${f.get('country')}\nPhone: ${f.get('phone')}\nEmail: ${f.get('email')}\nMatter: ${f.get('matter')}\nTime zone: ${f.get('tz')||'-'}\nBest time to call: ${f.get('besttime')||'-'}\nVisiting India: ${f.get('visit')||'-'}\n\n${f.get('msg')}`;
  const s=$('#sent');s.classList.add('on');s.innerHTML=`Thank you, ${esc(name)}. Your details are ready — <a href="https://wa.me/919825142401?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">tap here to send them to us on WhatsApp</a>, or call +91 98251 42401.`});
 const news=$('#news');if(news)news.addEventListener('submit',e=>{e.preventDefault();$('#newsMsg').textContent='Thank you for subscribing.'});
 const disc=$('#disc');const openD=()=>{disc.classList.add('on');$('#agree').focus()};
 $('#agree').onclick=()=>{disc.classList.remove('on');store.set('sl-agree','1')};$('#openDisc').onclick=openD;
 const nav=$('#nav');let last=0;const onScroll=y=>{nav.classList.toggle('solid',y>30);nav.classList.toggle('hide',y>last&&y>500&&!document.body.classList.contains('menu-open'));last=y};
 addEventListener('scroll',()=>onScroll(scrollY),{passive:true});
+const cov=$('#cover');const coverCheck=()=>{if(cov)document.body.classList.toggle('on-cover',scrollY<cov.offsetHeight-140)};coverCheck();addEventListener('scroll',coverCheck,{passive:true});addEventListener('resize',coverCheck);
 const wa=$('.wa');const waCheck=()=>{if(wa)wa.classList.toggle('off',innerWidth<900&&scrollY<innerHeight*.7)};waCheck();addEventListener('scroll',waCheck,{passive:true});addEventListener('resize',waCheck);
 
 /* services deep link: open + highlight the chosen practice area */
-const deep=()=>{const id=location.hash.slice(1);const card=id&&document.getElementById(id);if(!card||!card.classList.contains('svc'))return;
+let lenisI=null;
+const goTo=el=>{const y=el.getBoundingClientRect().top+scrollY-110;if(lenisI)lenisI.scrollTo(y,{duration:1.4});else scrollTo({top:y,behavior:'smooth'})};
+const deep=()=>{const id=location.hash.slice(1);const card=id&&document.getElementById(id);if(!card)return;if(!card.classList.contains('svc')){if(id!=='intro')setTimeout(()=>goTo(card),200);return}
  $$('.svc.hl').forEach(x=>x.classList.remove('hl'));card.classList.add('hl');const d=card.querySelector('details');if(d)d.open=true;
- card.style.opacity=1;card.style.transform='none';setTimeout(()=>scrollTo({top:card.getBoundingClientRect().top+scrollY-120,behavior:'smooth'}),150)};
+ card.style.opacity=1;card.style.transform='none';setTimeout(()=>goTo(card),200)};
 addEventListener('hashchange',deep);
+const cue=$('.cue');if(cue)cue.addEventListener('click',e=>{e.preventDefault();const h=$('#intro');const y=h.getBoundingClientRect().top+scrollY;if(lenisI)lenisI.scrollTo(y,{duration:1.6});else scrollTo({top:y,behavior:'smooth'})});
 
 /* ---------- loader / page enter ---------- */
 const loader=$('#loader');const first=!store.get('sl-seen');store.set('sl-seen','1');
@@ -91,9 +132,14 @@ addEventListener('pageshow',e=>{if(e.persisted)document.body.classList.remove('l
 
 /* ---------- motion ---------- */
 function intro(){
- const tl=gsap.timeline({defaults:{ease:'expo.out'}});
- tl.from('h1 .line>span',{yPercent:110,duration:1.4,stagger:.12})
-   .from('.hx',{y:30,opacity:0,duration:1.2,stagger:.08},'-=1.1');
+ const cv=$('#cover');
+ if(cv){gsap.from('#cover img',{scale:1.16,opacity:0,duration:2.6,ease:'expo.out'});
+  gsap.from('.cue',{y:24,opacity:0,duration:1.1,delay:1.4,ease:'expo.out'});
+  gsap.to('#cover .cover-img',{yPercent:16,ease:'none',scrollTrigger:{trigger:cv,start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('#cover .cue',{opacity:0,ease:'none',scrollTrigger:{trigger:cv,start:'top top',end:'20% top',scrub:true}})}
+ const defer=!!(cv&&$('.hero2'));const tl=gsap.timeline({defaults:{ease:'expo.out'},paused:defer});
+ if($('h1 .line'))tl.from('h1 .line>span',{yPercent:110,duration:1.4,stagger:.12});
+ if($('.hx'))tl.from('.hx',{y:30,opacity:0,duration:1.2,stagger:.08},.3);
  if($('.hero2')){
   tl.from('.hero2 .pillars',{clipPath:'polygon(100% 0,100% 0,100% 100%,100% 100%)',duration:1.6,ease:'power3.inOut'},0)
     .from('.h-founder',{y:80,opacity:0,duration:1.6},.35)
@@ -101,12 +147,13 @@ function intro(){
     .from('.hstat',{y:30,opacity:0,duration:1,stagger:.1},1)
     .from('.h-plate',{x:120,opacity:0,duration:1.2},1.1);
  }
- if($('.phead .pillars'))gsap.from('.phead .pillars',{clipPath:'polygon(100% 0,100% 0,100% 100%,100% 100%)',duration:1.5,ease:'power3.inOut'});
- $$('[data-count]').forEach(el=>{const end=+el.dataset.count,suf=el.dataset.suffix||'',o={v:el.dataset.from?+el.dataset.from:0};gsap.to(o,{v:end,duration:2.2,ease:'power3.out',delay:1.1,onUpdate:()=>el.textContent=Math.round(o.v)+suf})});
+ if($('.phead .pillars'))tl.from('.phead .pillars',{clipPath:'polygon(100% 0,100% 0,100% 100%,100% 100%)',duration:1.5,ease:'power3.inOut'},0);
+ tl.call(()=>$$('[data-count]').forEach(el=>{const end=+el.dataset.count,suf=el.dataset.suffix||'',o={v:el.dataset.from?+el.dataset.from:0};gsap.to(o,{v:end,duration:2.2,ease:'power3.out',onUpdate:()=>el.textContent=Math.round(o.v)+suf})}),null,1);
+ if(defer)ScrollTrigger.create({trigger:'.hero2',start:'top 72%',once:true,onEnter:()=>tl.play()});else tl.play();
 }
 if(HAS){
  document.documentElement.classList.add('js');gsap.registerPlugin(ScrollTrigger);
- if(window.Lenis){const lenis=new Lenis({lerp:.09});lenis.on('scroll',e=>{ScrollTrigger.update();onScroll(e.scroll)});gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+ if(window.Lenis){const lenis=new Lenis({lerp:.09});lenisI=lenis;lenis.on('scroll',e=>{ScrollTrigger.update();onScroll(e.scroll)});gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
  ScrollTrigger.batch('.rv',{start:'top 90%',onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:1.2,stagger:.07,ease:'expo.out',overwrite:true})});
  if($('.hero2')){gsap.to('.hero2 .pillars svg',{yPercent:8,ease:'none',scrollTrigger:{trigger:'.hero2',start:'top top',end:'bottom top',scrub:true}});
   gsap.to('.h-founder',{yPercent:6,ease:'none',scrollTrigger:{trigger:'.hero2',start:'top top',end:'bottom top',scrub:true}})}
@@ -120,7 +167,6 @@ if(HAS){
  const motto=$('#motto');if(motto)gsap.from(motto,{y:60,opacity:0,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:motto,start:'top 85%',onEnter:()=>setTimeout(()=>motto.classList.add('on'),500)}});
  if(sl)gsap.from('.tcard',{x:120,opacity:0,duration:1.3,stagger:.12,ease:'expo.out',scrollTrigger:{trigger:sl,start:'top 85%'}});
  if($('.closing'))gsap.from('.closing',{clipPath:'inset(0 12% round 28px)',duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'.closing',start:'top 85%'}});
- gsap.from('.bigname',{yPercent:60,opacity:0,duration:1.6,ease:'expo.out',scrollTrigger:{trigger:'footer',start:'top 80%'}});
  if(matchMedia('(hover:hover)').matches)$$('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.18,y:(e.clientY-r.top-r.height/2)*.28,duration:.5})});b.addEventListener('pointerleave',()=>gsap.to(b,{x:0,y:0,duration:.7,ease:'elastic.out(1,.4)'}))});
 }else{const m=$('#motto');if(m)m.classList.add('on')}
 }
