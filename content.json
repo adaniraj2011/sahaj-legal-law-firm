@@ -1,0 +1,129 @@
+{
+ "team": [
+  {
+   "name": "Adv. Name Surname",
+   "role": "Senior Associate Advocate",
+   "group": "Advocates",
+   "photo": ""
+  },
+  {
+   "name": "Adv. Name Surname",
+   "role": "Associate Advocate – Land & Revenue",
+   "group": "Advocates",
+   "photo": ""
+  },
+  {
+   "name": "Adv. Name Surname",
+   "role": "Associate Advocate – Civil Litigation",
+   "group": "Advocates",
+   "photo": ""
+  },
+  {
+   "name": "Name Surname",
+   "role": "NRI Desk Coordinator",
+   "group": "NRI Desk",
+   "photo": ""
+  },
+  {
+   "name": "Adv. Name Surname",
+   "role": "Legal Associate – NRI Matters",
+   "group": "NRI Desk",
+   "photo": ""
+  },
+  {
+   "name": "Name Surname",
+   "role": "Office Manager",
+   "group": "Support Team",
+   "photo": ""
+  },
+  {
+   "name": "Name Surname",
+   "role": "Legal Assistant",
+   "group": "Support Team",
+   "photo": ""
+  }
+ ],
+ "media": [
+  {
+   "image": "media-profile.jpg",
+   "cat": "Profile",
+   "title": "Youngest to become Joint Secretary of the Surat District Bar Association",
+   "desc": "Magazine profile and interview with Adv. Amar V. Patel on property, revenue and real estate in Surat.",
+   "source": "The News Impact · Magazine"
+  },
+  {
+   "image": "media-bhaskar-builder.jpg",
+   "cat": "Court Matters",
+   "title": "Rander builder ordered to execute property documents",
+   "desc": "The court ruled for the home buyer after arguments by Adv. Amar Patel on behalf of the applicant.",
+   "source": "Divya Bhaskar, Surat · 20 Feb 2022"
+  },
+  {
+   "image": "media-builder-documents.jpg",
+   "cat": "Court Matters",
+   "title": "“Without documents, a buyer cannot feel ownership”: Court",
+   "desc": "Builder ordered to obtain the required permissions and execute the documents; complaint filed through Adv. Amar Patel.",
+   "source": "Newspaper clipping · Surat"
+  },
+  {
+   "image": "media-tour-operator.jpg",
+   "cat": "Court Matters",
+   "title": "Tour operator ordered to pay ₹20,000 with 8% interest",
+   "desc": "Consumer court order for a Surat couple whose honeymoon hotel was not booked; complaint filed through Adv. Amar V. Patel.",
+   "source": "Newspaper clipping · Surat"
+  },
+  {
+   "image": "media-new-body.jpg",
+   "cat": "Bar Association",
+   "title": "New body of the Surat District Bar Association",
+   "desc": "Adv. Amar Patel declared Joint Secretary, elected unopposed.",
+   "source": "Newspaper clipping · Surat"
+  },
+  {
+   "image": "media-unopposed.jpg",
+   "cat": "Bar Association",
+   "title": "Vice President and Joint Secretary declared unopposed",
+   "desc": "Adv. Amar Patel became Joint Secretary of the Surat District Bar Association.",
+   "source": "Newspaper clipping · Surat"
+  },
+  {
+   "image": "media-feel-good.jpg",
+   "cat": "Bar Association",
+   "title": "“Feel good” mood in the bar association elections",
+   "desc": "Vice President and Joint Secretary also elected unopposed, including Adv. Amar Patel.",
+   "source": "Newspaper clipping · Surat"
+  }
+ ],
+ "visits": [
+  {
+   "title": "United States",
+   "sub": "NRI legal consultation visit",
+   "image": ""
+  },
+  {
+   "title": "UK",
+   "sub": "NRI legal consultation visit",
+   "image": ""
+  },
+  {
+   "title": "Canada",
+   "sub": "NRI legal consultation visit",
+   "image": ""
+  },
+  {
+   "title": "Africa",
+   "sub": "NRI legal consultation visit",
+   "image": ""
+  },
+  {
+   "title": "Australia",
+   "sub": "NRI legal consultation visit",
+   "image": ""
+  },
+  {
+   "title": "New Zealand",
+   "sub": "NRI legal consultation visit",
+   "image": ""
+  }
+ ]
+}

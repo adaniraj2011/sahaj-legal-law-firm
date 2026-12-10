@@ -8,13 +8,13 @@ const A='<svg><use href="#arrow"/></svg>';
 /* ---------- data ---------- */
 const services=[
  ['property-law','Property Law','i-home','Legal help in buying, selling, renting, or disputes over property.',['Lease Deed','License Agreement','Conveyance Deed','Sale Deed','General Power of Attorney']],
- ['land-law','Land Law','i-land','Help with land rights, ownership, use, and disputes.',['Land Revenue Boards','High Courts','Supreme Court','Challenge to acquisition of land','Award of land acquisition challenge before authority']],
- ['civil-law','Civil Law','i-civil','Settling non-criminal disputes (contracts, property, private matters)',['Civil Injunctions including Permanent and Mandatory Injunctions','Suit for partition and other civil cases','Suit for Recovery of money','Civil lawyer for Suit Mesne Profits','Suit for recovery of civil damages']],
- ['title-investigation','Title Investigation','i-title','Verify ownership and check claims or liens on property.',null],
- ['real-estates','Real Estates','i-estate','Buying, selling, renting, or managing real estate.',['Title Clearance','Real Estate Litigation','RERA Compliance','Project Development work','Property Lease Registration']],
- ['corporate-law','Corporate Law','i-corp','Legal help with business laws, contracts, mergers, compliance.',['Incorporation, formation and registration services','Proprietorship firm','Partnership','Private Limited Company','Public Limited Company']],
- ['consumer-law','Consumer Law','i-consumer','Protecting consumer rights and solving unfair trade disputes.',['Legal advice on consumer protection cases','Drafting and filing of all types of complaints','Documentation on all consumer matters','Litigation services at all levels including filing and defending consumer complaints before District Consumer Redressal Forum, State Consumer Protection Forum, National Consumer Disputes Redressal Commission']],
- ['banking-laws','Banking Laws','i-bank','Legal advice on banking rules, compliance, transactions, disputes.',null],
+ ['land-law','Land & Revenue Law','i-land','Help with land rights, ownership, use, and disputes.',['Land Revenue Boards','High Courts','Supreme Court','Challenge to acquisition of land','Award of land acquisition challenge before authority']],
+ ['civil-law','Civil Litigation','i-civil','Settling non-criminal disputes (contracts, property, private matters)',['Civil Injunctions including Permanent and Mandatory Injunctions','Suit for partition and other civil cases','Suit for Recovery of money','Suit for mesne profits','Suit for recovery of civil damages']],
+ ['title-investigation','Title Verification & Due Diligence','i-title','Verify ownership and check claims or liens on property.',null],
+ ['real-estates','Real Estate Law','i-estate','Buying, selling, renting, or managing real estate.',['Title Clearance','Real Estate Litigation','RERA Compliance','Project Development work','Property Lease Registration']],
+ ['corporate-law','Corporate & Commercial Law','i-corp','Legal help with business laws, contracts, mergers, compliance.',['Incorporation, formation and registration services','Proprietorship firm','Partnership','Private Limited Company','Public Limited Company']],
+ ['consumer-law','Consumer Protection Law','i-consumer','Protecting consumer rights and solving unfair trade disputes.',['Legal advice on consumer protection cases','Drafting and filing of all types of complaints','Documentation on all consumer matters','Litigation services at all levels including filing and defending consumer complaints before District Consumer Redressal Forum, State Consumer Protection Forum, National Consumer Disputes Redressal Commission']],
+ ['banking-laws','Banking & Finance Law','i-bank','Legal advice on banking rules, compliance, transactions, disputes.',null],
  ['family-law','Family Law','i-family','Legal help with adoption, divorce, child custody, family matters.',null]
 ];
 const nri=[
@@ -24,9 +24,9 @@ const nri=[
  ['Litigation & Dispute Resolution',['Representation before Indian courts and tribunals','Arbitration and mediation services','Enforcement of decrees and judgments in India']]
 ];
 const why=['Over 15 years of expertise in property and civil law','A cross-disciplined team combining legal, financial, and property experts','Regular international visits to connect with NRIs directly','Tailored legal packages to avoid unnecessary travel to India','Transparent communication and regular case updates, no matter where you are in the world','Complete confidentiality and trusted representation'];
-const roles=[['Member of Gujarat District Bar Association',''],['Working President of Surat the District Bar Association','2023'],['Vice President of Surat the District Bar Association','2023'],['Joint secretary of the Surat District Bar Association','2019–2021'],['Member of Council At the Surat District Bar Association','2018'],['Auditor of the Surat District Bar Association','2016'],['Life Member The Southern Gujarat Chamber of Commerce and Industry',''],['Member of Law & Compliance Committee, The Southern Gujarat Chamber of Commerce and Industry',''],['Managing Trustee-At Smt.L.N.B Daliya High School Adajan gam.',''],['Life Member of Vishva Umiya Foundation',''],['Vice President of the Law Committee – Shree Surat Olpad Choryasi Kadva Patidar Samaj.',''],['Vice President of Adajan Gam Kadwa Patidar Samaj Adajan','']];
+const roles=[['Member of Gujarat District Bar Association',''],['Working President, Surat District Bar Association','2023'],['Vice President, Surat District Bar Association','2023'],['Joint Secretary, Surat District Bar Association','2019–2021'],['Member of Council, Surat District Bar Association','2018'],['Auditor, Surat District Bar Association','2016'],['Life Member, The Southern Gujarat Chamber of Commerce and Industry',''],['Member of Law & Compliance Committee, The Southern Gujarat Chamber of Commerce and Industry',''],['Managing Trustee, Smt. L.N.B. Daliya High School, Adajan Gam',''],['Life Member of Vishva Umiya Foundation',''],['Vice President of the Law Committee – Shree Surat Olpad Choryasi Kadva Patidar Samaj',''],['Vice President, Adajan Gam Kadva Patidar Samaj','']];
 const testi=[
- ['Pravin Patel','USA','I am Pravin Patel from USA. My friend who is living in Canada, who has properties and land issue here in Surat, Gujarat. As he was abroad he was confused about whom to contact and fortunately he came to know about Sahaj legal law firm and Adv. Amar V Patel. (They deal with land, property and NRI.) We reached his office and it was miracle after consulting with them. Very friendly and professional manner we were guided and learnt that my friend issues in Gujarat, India will be solved by Sahaj legal law firm, though he is abroad in Canada. Excellent.'],
+ ['Pravin Patel','United States','I am Pravin Patel from USA. My friend who is living in Canada, who has properties and land issue here in Surat, Gujarat. As he was abroad he was confused about whom to contact and fortunately he came to know about Sahaj legal law firm and Adv. Amar V. Patel. (They deal with land, property and NRI.) We reached his office and it was miracle after consulting with them. Very friendly and professional manner we were guided and learnt that my friend issues in Gujarat, India will be solved by Sahaj legal law firm, though he is abroad in Canada. Excellent.'],
  ['Sejal Patel','Surat','The most trustable and reliable firm as the name suggests “SAHAJ LEGAL FIRM”, their approach is simple and authentic and the most sustainable solution of teamwork and dedication. They have a vast experience and knowledge in their respective field. Your legal skills are strong, and your positive attitude makes a big difference in every case. People trust your work because you always give honest feedback, win win perspective and it’s easy to work with having a great communication. Keep it up your efforts, Highly admirable.'],
  ['Ahmed Kasuji','United Kingdom','I had the pleasure of speaking with Mr. Amar (Sahaj legal law firm) and I truly appreciate their professionalism and expertise. They provided clear and insightful advice, patiently addressing all my concerns. Their in-depth knowledge and ability to explain complex legal matters in a simple and understandable way made me feel confident and well-informed. I highly recommend Sahaj legal firm for anyone seeking reliable legal guidance. Thank you for your time and assistance!']
 ];
@@ -41,36 +41,51 @@ fill('why',why.map(x=>`<div class="why-row rv"><i><svg><use href="#check"/></svg
 const rolesEl=$('#roles');if(rolesEl)rolesEl.insertAdjacentHTML('beforeend',roles.map(([r,y])=>`<div class="role rv"><span>${r}</span>${y?`<em>${y}</em>`:''}</div>`).join(''));
 fill('slider',testi.map(([n,c,q])=>`<figure class="tcard" style="margin:0"><div><div class="qm">“</div><p>${q}</p></div><figcaption class="who"><i>${n[0]}</i><div><b>${n}</b><small>${c}</small></div></figcaption></figure>`).join(''));
 fill('fm',['NRI – Property & Land','NRI – Family & Inheritance',...services.map(s=>s[1]),'Other'].map(x=>`<option>${x}</option>`).join(''));
-const places=['Surat, Gujarat','USA','Canada','UK','Africa','New Zealand','Australia','Legal Help, Across Miles'];
+const places=['Surat, Gujarat','United States','Canada','UK','Africa','New Zealand','Australia','Legal Help, Across Miles'];
 fill('track',[...places,...places,...places].map(x=>`<span>${x}</span>`).join(''));
 const map=$('#map');
 if(map){const P=(lo,la)=>[(lo+180)/360*1000,(90-la)/180*500],su=P(72.8,21.2);
- const D=[['USA',-98,39,0,40,'middle'],['Canada',-106,56,0,-18,'middle'],['UK',-2,54,0,-18,'middle'],['Africa',36.8,-1.3,0,40,'middle'],['Australia',134,-25,0,-18,'middle'],['New Zealand',174,-41,10,40,'end']];
+ const D=[['United States',-98,39,0,40,'middle'],['Canada',-106,56,0,-18,'middle'],['UK',-2,54,0,-18,'middle'],['Africa',36.8,-1.3,0,40,'middle'],['Australia',134,-25,0,-18,'middle'],['New Zealand',174,-41,10,40,'end']];
  let dots='';for(let x=10;x<1000;x+=18)for(let y=10;y<500;y+=18)dots+=`<circle cx="${x}" cy="${y}" r="1.3"/>`;
  map.innerHTML=`<g fill="rgba(236,187,114,.16)">${dots}</g>`+D.map(([n,lo,la,dx,dy,an])=>{const[x,y]=P(lo,la);const my=Math.min(y,su[1])-Math.abs(x-su[0])*.28-30;return`<path class="arc" d="M${su[0]},${su[1]} Q${(x+su[0])/2},${my} ${x},${y}" fill="none" stroke="#ecbb72" stroke-width="1.8" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="6" fill="#ecbb72"/><text x="${x+dx}" y="${y+dy}" fill="#fff" font-size="24" font-weight="600" font-family="Manrope" text-anchor="${an}">${n}</text>`}).join('')+`<circle cx="${su[0]}" cy="${su[1]}" r="8" fill="#ecbb72"/><circle class="pulse" cx="${su[0]}" cy="${su[1]}" r="8" fill="none" stroke="#ecbb72" stroke-width="1.5"/><text x="${su[0]+14}" y="${su[1]+34}" fill="#ecbb72" font-size="26" font-weight="700" font-family="Manrope">Surat</text>`}
 
 
-/* ---------- TEAM: edit this list to update the Team page ----------
-   [name, designation, group, photo file name ('' = placeholder silhouette)]
-   Upload the photo next to the other images and put its file name here, e.g. 'team-rahul.jpg' */
-const TEAM=[
- ['Adv. Name Surname','Senior Associate Advocate','Advocates',''],
- ['Adv. Name Surname','Associate Advocate – Land & Revenue','Advocates',''],
- ['Adv. Name Surname','Associate Advocate – Civil Litigation','Advocates',''],
- ['Name Surname','NRI Desk Coordinator','NRI Desk',''],
- ['Adv. Name Surname','Legal Associate – NRI Matters','NRI Desk',''],
- ['Name Surname','Office Manager','Support Team',''],
- ['Name Surname','Legal Assistant','Support Team','']
-];
+/* ---------- CONTENT (team, media coverage, NRI visits) ----------
+   The live site reads content.json (edited from admin.html). The lists below are the fallback. */
+const DEFAULT_CONTENT={
+ team:[
+  {name:'Adv. Name Surname',role:'Senior Associate Advocate',group:'Advocates',photo:''},
+  {name:'Adv. Name Surname',role:'Associate Advocate – Land & Revenue',group:'Advocates',photo:''},
+  {name:'Adv. Name Surname',role:'Associate Advocate – Civil Litigation',group:'Advocates',photo:''},
+  {name:'Name Surname',role:'NRI Desk Coordinator',group:'NRI Desk',photo:''},
+  {name:'Adv. Name Surname',role:'Legal Associate – NRI Matters',group:'NRI Desk',photo:''},
+  {name:'Name Surname',role:'Office Manager',group:'Support Team',photo:''},
+  {name:'Name Surname',role:'Legal Assistant',group:'Support Team',photo:''}
+ ],
+ media:[
+  {image:'media-profile.jpg',cat:'Profile',title:'Youngest to become Joint Secretary of the Surat District Bar Association',desc:'Magazine profile and interview with Adv. Amar V. Patel on property, revenue and real estate in Surat.',source:'The News Impact · Magazine'},
+  {image:'media-bhaskar-builder.jpg',cat:'Court Matters',title:'Rander builder ordered to execute property documents',desc:'The court ruled for the home buyer after arguments by Adv. Amar Patel on behalf of the applicant.',source:'Divya Bhaskar, Surat · 20 Feb 2022'},
+  {image:'media-builder-documents.jpg',cat:'Court Matters',title:'“Without documents, a buyer cannot feel ownership”: Court',desc:'Builder ordered to obtain the required permissions and execute the documents; complaint filed through Adv. Amar Patel.',source:'Newspaper clipping · Surat'},
+  {image:'media-tour-operator.jpg',cat:'Court Matters',title:'Tour operator ordered to pay ₹20,000 with 8% interest',desc:'Consumer court order for a Surat couple whose honeymoon hotel was not booked; complaint filed through Adv. Amar V. Patel.',source:'Newspaper clipping · Surat'},
+  {image:'media-new-body.jpg',cat:'Bar Association',title:'New body of the Surat District Bar Association',desc:'Adv. Amar Patel declared Joint Secretary, elected unopposed.',source:'Newspaper clipping · Surat'},
+  {image:'media-unopposed.jpg',cat:'Bar Association',title:'Vice President and Joint Secretary declared unopposed',desc:'Adv. Amar Patel became Joint Secretary of the Surat District Bar Association.',source:'Newspaper clipping · Surat'},
+  {image:'media-feel-good.jpg',cat:'Bar Association',title:'“Feel good” mood in the bar association elections',desc:'Vice President and Joint Secretary also elected unopposed, including Adv. Amar Patel.',source:'Newspaper clipping · Surat'}
+ ],
+ visits:['United States','UK','Canada','Africa','Australia','New Zealand'].map(c=>({title:c,sub:'NRI legal consultation visit',image:''}))
+};
 const BASE=(($('.nav .logo img')||{}).getAttribute?$('.nav .logo img').getAttribute('src'):'').replace('logo-dark.png','');
+const esc2=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const imgUrl=p=>!p?'':(/^(https?:|data:|\/)/.test(p)||p.includes('/')?p:BASE+p);
 const ava='<svg class="ava" viewBox="0 0 200 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><circle cx="100" cy="70" r="40" fill="currentColor" opacity=".38"/><path d="M18 200c0-50 37-82 82-82s82 32 82 82z" fill="currentColor" opacity=".38"/></svg>';
-const tg=$('#tgrid');
-if(tg){
- tg.innerHTML=TEAM.map(([n,r,g,p])=>`<article class="member rv" data-g="${g}"><div class="ph"><span class="mtag">${g}</span>${p?`<img src="${BASE+p}" alt="${n}" loading="lazy">`:ava}<div class="soc"><a href="https://www.linkedin.com/company/sahaj-legal-law-firm/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a><a href="mailto:advice@sahajlegallaefirm.com" aria-label="Email"><svg><use href="#i-mail"/></svg></a></div></div><div class="info"><h3>${n}</h3><p class="mrole">${r}</p></div></article>`).join('')
-  +`<article class="member join rv" data-g="*"><div><div class="ji"><svg><use href="#i-civil"/></svg></div><h3 style="margin-top:22px">Join our team</h3><p>Young, multilingual and passionate about law? We would like to hear from you.</p></div><a class="more" href="contact.html">Get in touch ${A}</a></article>`;
- const groups=['All',...new Set(TEAM.map(t=>t[2]))];
+const revealNew=els=>{if(!els.length)return;if(HAS&&window.ScrollTrigger){gsap.set(els,{opacity:0,y:40});ScrollTrigger.batch(els,{start:'top 92%',onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:1.1,stagger:.07,ease:'expo.out',overwrite:true})});ScrollTrigger.refresh()}else els.forEach(e=>{e.style.opacity=1;e.style.transform='none'})};
+
+function renderTeam(team){
+ const tg=$('#tgrid');if(!tg)return;
+ tg.innerHTML=team.map(m=>`<article class="member" data-g="${esc2(m.group)}"><div class="ph"><span class="mtag">${esc2(m.group)}</span>${m.photo?`<img src="${esc2(imgUrl(m.photo))}" alt="${esc2(m.name)}" loading="lazy">`:ava}<div class="soc"><a href="https://www.linkedin.com/company/sahaj-legal-law-firm/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a><a href="mailto:advice@sahajlegallawfirm.com" aria-label="Email"><svg><use href="#i-mail"/></svg></a></div></div><div class="info"><h3>${esc2(m.name)}</h3><p class="mrole">${esc2(m.role)}</p></div></article>`).join('')
+  +`<article class="member join" data-g="*"><div><div class="ji"><svg><use href="#i-civil"/></svg></div><h3 style="margin-top:22px">Join our team</h3><p>Young, multilingual and passionate about law? We would like to hear from you.</p></div><a class="more" href="careers.html">See careers ${A}</a></article>`;
+ const groups=['All',...new Set(team.map(t=>t.group).filter(Boolean))];
  const tf=$('#tfilter');
- tf.innerHTML=groups.map((g,i)=>`<button role="tab" aria-selected="${i==0}" data-f="${g}">${g}</button>`).join('');
+ tf.innerHTML=groups.map((g,i)=>`<button type="button" role="tab" aria-selected="${i==0}" data-f="${esc2(g)}">${esc2(g)}</button>`).join('');
  $$('#tfilter button').forEach(b=>b.onclick=()=>{
   $$('#tfilter button').forEach(x=>x.setAttribute('aria-selected',x===b));
   const f=b.dataset.f;const cards=$$('.member');
@@ -79,26 +94,49 @@ if(tg){
   if(window.gsap&&!RM)gsap.fromTo(vis,{opacity:0,y:30,scale:.97},{opacity:1,y:0,scale:1,duration:.7,stagger:.06,ease:'expo.out',overwrite:true});
   if(window.ScrollTrigger)ScrollTrigger.refresh();
  });
+ revealNew($$('.member'));
 }
 
+function renderMedia(media,visits){
+ const press=$('#press');
+ if(press){
+  press.innerHTML=media.map((m,i)=>`<figure class="mtile clip${i==0?' feat':''}" data-cat="${esc2(m.cat)}"><button class="mph" type="button" data-full="${esc2(imgUrl(m.image))}" data-cap="${esc2(m.title)}" aria-label="View clipping: ${esc2(m.title)}"><img src="${esc2(imgUrl(m.image))}" alt="${esc2(m.title)}" loading="lazy"><span class="zoom"><svg><use href="#i-eye"/></svg>View clipping</span></button><figcaption><span class="mcat">${esc2(m.cat)}</span><b>${esc2(m.title)}</b>${m.desc?`<span class="mdesc">${esc2(m.desc)}</span>`:''}${m.source?`<small>${esc2(m.source)}</small>`:''}</figcaption></figure>`).join('');
+  const cats=['All',...new Set(media.map(m=>m.cat).filter(Boolean))];
+  const mf=$('#mfilter');
+  mf.innerHTML=cats.map((c,i)=>`<button type="button" role="tab" aria-selected="${i==0}" data-mf="${esc2(c)}">${esc2(c)}</button>`).join('');
+  $$('#mfilter button').forEach(b=>b.onclick=()=>{$$('#mfilter button').forEach(x=>x.setAttribute('aria-selected',x===b));const c=b.dataset.mf;
+   const tiles=$$('.clip');tiles.forEach(t=>t.classList.toggle('hide',!(c==='All'||t.dataset.cat===c)));
+   const vis=tiles.filter(t=>!t.classList.contains('hide'));if(window.gsap&&!RM)gsap.fromTo(vis,{opacity:0,y:30},{opacity:1,y:0,duration:.7,stagger:.06,ease:'expo.out',overwrite:true});if(window.ScrollTrigger)ScrollTrigger.refresh()});
+  revealNew($$('.clip'));
+ }
+ const vg=$('#visits');
+ if(vg){
+  vg.innerHTML=visits.map(v=>`<figure class="mtile${v.image?' clip':''}" data-cat="Visits">${v.image?`<button class="mph" type="button" data-full="${esc2(imgUrl(v.image))}" data-cap="${esc2(v.title)}" aria-label="View photo: ${esc2(v.title)}"><img src="${esc2(imgUrl(v.image))}" alt="${esc2(v.title)}" loading="lazy"><span class="zoom"><svg><use href="#i-eye"/></svg>View photo</span></button>`:`<div class="mph"><svg><use href="#i-globe"/></svg><span>Photo to be added</span></div>`}<figcaption><b>${esc2(v.title)}</b><small>${esc2(v.sub||'')}</small></figcaption></figure>`).join('');
+  revealNew($$('#visits .mtile'));
+ }
+}
 
-/* ---------- media coverage: filter + lightbox ---------- */
-const mf=$('#mfilter');
-if(mf){$$('#mfilter button').forEach(b=>b.onclick=()=>{$$('#mfilter button').forEach(x=>x.setAttribute('aria-selected',x===b));const c=b.dataset.mf;
- const tiles=$$('.clip');tiles.forEach(t=>t.classList.toggle('hide',!(c==='All'||t.dataset.cat===c)));
- const vis=tiles.filter(t=>!t.classList.contains('hide'));if(window.gsap&&!RM)gsap.fromTo(vis,{opacity:0,y:30},{opacity:1,y:0,duration:.7,stagger:.06,ease:'expo.out',overwrite:true});if(window.ScrollTrigger)ScrollTrigger.refresh()})}
-const clips=$$('.clip .mph');
-if(clips.length){
- document.body.insertAdjacentHTML('beforeend','<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Media clipping"><button class="lb-x" aria-label="Close">&times;</button><button class="lb-nav lb-prev" aria-label="Previous"><svg style="transform:scaleX(-1)"><use href="#arrow"/></svg></button><figure><div class="lb-img"><img alt=""></div><figcaption></figcaption></figure><button class="lb-nav lb-next" aria-label="Next"><svg><use href="#arrow"/></svg></button></div>');
- const lb=$('#lb'),img=lb.querySelector('img'),cap=lb.querySelector('figcaption');let cur=0,last=null;
- const list=()=>clips.filter(c=>!c.closest('.clip').classList.contains('hide'));
- const show=i=>{const L=list();cur=(i+L.length)%L.length;const c=L[cur];img.src=c.dataset.full;img.alt=c.dataset.cap;cap.textContent=c.dataset.cap+'  ('+(cur+1)+' / '+L.length+')'};
- const open=c=>{last=c;show(list().indexOf(c));lb.classList.add('on');document.body.style.overflow='hidden';if(lenisI)lenisI.stop();lb.querySelector('.lb-x').focus()};
+/* lightbox for any .clip .mph (media + visit photos) */
+function initLightbox(){
+ if($('#lb'))return;
+ document.body.insertAdjacentHTML('beforeend','<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="lb-x" aria-label="Close">&times;</button><button class="lb-nav lb-prev" aria-label="Previous"><svg style="transform:scaleX(-1)"><use href="#arrow"/></svg></button><figure><div class="lb-img"><img alt=""></div><figcaption></figcaption></figure><button class="lb-nav lb-next" aria-label="Next"><svg><use href="#arrow"/></svg></button></div>');
+ const lb=$('#lb'),img=lb.querySelector('img'),cap=lb.querySelector('figcaption');let cur=0,group=[],last=null;
+ const show=i=>{cur=(i+group.length)%group.length;const c=group[cur];img.src=c.dataset.full;img.alt=c.dataset.cap;cap.textContent=c.dataset.cap+'  ('+(cur+1)+' / '+group.length+')'};
  const close=()=>{lb.classList.remove('on');document.body.style.overflow='';if(lenisI)lenisI.start();if(last)last.focus()};
- clips.forEach(c=>c.addEventListener('click',()=>open(c)));
+ document.addEventListener('click',e=>{const b=e.target.closest('.clip .mph');if(!b)return;last=b;const grid=b.closest('.mgrid');
+  group=[...grid.querySelectorAll('.clip .mph')].filter(x=>!x.closest('.clip').classList.contains('hide'));show(group.indexOf(b));
+  lb.classList.add('on');document.body.style.overflow='hidden';if(lenisI)lenisI.stop();lb.querySelector('.lb-x').focus()});
  lb.querySelector('.lb-x').onclick=close;lb.querySelector('.lb-prev').onclick=()=>show(cur-1);lb.querySelector('.lb-next').onclick=()=>show(cur+1);
  lb.addEventListener('click',e=>{if(e.target===lb)close()});
  addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+}
+
+if($('#tgrid')||$('#press')||$('#visits')){
+ if($('#press')||$('#visits'))initLightbox();
+ let done=false;
+ const apply=d=>{if(done)return;done=true;const c=Object.assign({},DEFAULT_CONTENT,d||{});renderTeam(c.team||[]);renderMedia(c.media||[],c.visits||[])};
+ fetch('content.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(apply).catch(()=>apply(null));
+ setTimeout(()=>apply(null),2500);
 }
 
 /* ---------- interactions ---------- */
